@@ -1,0 +1,191 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Dua</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+
+body{
+margin:0;
+padding:0;
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+font-family:'Poppins',sans-serif;
+background:linear-gradient(-45deg,#1a1a40,#2c2c54,#40407a,#1a1a40);
+background-size:400% 400%;
+animation:gradientBG 15s ease infinite;
+overflow:hidden;
+color:white;
+}
+
+@keyframes gradientBG{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+.card{
+background:rgba(255,255,255,0.1);
+backdrop-filter:blur(12px);
+border:1px solid rgba(255,255,255,0.2);
+padding:40px;
+border-radius:25px;
+box-shadow:0 8px 32px rgba(0,0,0,0.4);
+text-align:center;
+max-width:600px;
+width:90%;
+z-index:10;
+overflow-y:auto;
+max-height:85vh;
+}
+
+h1{
+font-family:'Dancing Script',cursive;
+font-size:3rem;
+color:#ffd700;
+}
+
+p{
+line-height:1.7;
+}
+
+.love-line{
+font-size:1.2rem;
+font-weight:600;
+color:#ffd700;
+}
+
+.btn-surprise{
+background:#ffd700;
+color:black;
+border:none;
+padding:15px 40px;
+font-size:1.1rem;
+border-radius:50px;
+cursor:pointer;
+margin-top:25px;
+font-weight:600;
+}
+
+.star{
+position:absolute;
+color:white;
+font-size:14px;
+animation:floatStar 10s linear infinite;
+opacity:0.8;
+}
+
+@keyframes floatStar{
+0%{transform:translateY(100vh);opacity:0;}
+50%{opacity:1;}
+100%{transform:translateY(-10vh);opacity:0;}
+}
+
+.moon{
+position:absolute;
+top:40px;
+right:60px;
+font-size:80px;
+opacity:0.9;
+animation:moonGlow 4s ease-in-out infinite alternate;
+}
+
+@keyframes moonGlow{
+from{transform:scale(1);}
+to{transform:scale(1.1);}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="moon">🌙</div>
+
+<div id="stars-container"></div>
+
+<div class="card">
+
+<h1>🎂 A Special Birthday Dua for My Dearest Aunty Nabeelah</h1>
+
+<p><b>Dearest Aunty Nabeelah,</b></p>
+
+<p>
+On this beautiful day that Allah (SWT) blessed the world with your presence,
+I want to take a moment to tell you how much you mean to me.
+You are not just an aunt; you are a guiding light and a true blessing in my life. ✨
+</p>
+
+<p>
+May Allah (SWT) shower you with mercy, grant you Afiyah, and fill your heart with peace.
+May every step you take bring you closer to Jannah. 🤲🌙
+</p>
+
+<p>
+I love you so much, my one and only Aunty Nabeelah ❤️
+Your wisdom guides me and your love always makes me feel safe.
+</p>
+
+<p><b>May this year bring you:</b></p>
+
+<p>
+Barakah in your life 💰 <br>
+Noor in your heart 🌟 <br>
+Endless joy 😄 <br>
+Answered duas 🛐
+</p>
+
+<p class="love-line">
+Happy Birthday once again 🎈🎁
+</p>
+
+<p>
+With love and du'a,<br>
+<b>Usman Ahmad Jae</b>
+</p>
+
+<button class="btn-surprise" onclick="celebrate()">Click for a Surprise 🎁</button>
+
+</div>
+
+<script>
+
+function celebrate(){
+confetti({
+particleCount:150,
+spread:70,
+origin:{y:0.6},
+colors:['#ffd700','#ffffff','#ff69b4']
+});
+}
+
+function createStar(){
+
+const star=document.createElement("div");
+star.classList.add("star");
+star.innerHTML="⭐";
+
+star.style.left=Math.random()*100+"vw";
+star.style.animationDuration=Math.random()*5+5+"s";
+
+document.body.appendChild(star);
+
+setTimeout(()=>{
+star.remove();
+},10000);
+}
+
+setInterval(createStar,300);
+
+</script>
+
+</body>
+</html>
